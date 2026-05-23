@@ -1,0 +1,277 @@
+/* ============================================================
+   To-Do List Life Dashboard — style.css
+   Skeleton: design tokens, layout, and component placeholders
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. Design Tokens (CSS Custom Properties)
+   ---------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  /* Colors */
+  --color-bg:           #f5f5f5;
+  --color-surface:      #ffffff;
+  --color-text:         #1a1a1a;
+  --color-text-muted:   #555555;
+  --color-accent:       #4a6cf7;
+  --color-accent-hover: #3a5ce6;
+  --color-border:       #dddddd;
+  --color-error:        #d32f2f;
+  --color-done-text:    #888888;
+
+  /* Typography */
+  --font-family:        system-ui, -apple-system, sans-serif;
+  --font-size-base:     16px;
+  --font-size-sm:       14px;
+  --font-size-lg:       20px;
+  --font-size-xl:       2.5rem;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+
+  /* Radius & Shadow */
+  --radius:    8px;
+  --shadow:    0 2px 8px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+  --color-bg:           #121212;
+  --color-surface:      #1e1e1e;
+  --color-text:         #e8e8e8;
+  --color-text-muted:   #aaaaaa;
+  --color-accent:       #7b9ef7;
+  --color-accent-hover: #9ab0f9;
+  --color-border:       #333333;
+  --color-error:        #ef5350;
+  --color-done-text:    #666666;
+  --shadow:             0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* ----------------------------------------------------------
+   2. Reset & Base
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* ----------------------------------------------------------
+   3. Layout — Dashboard Grid
+   ---------------------------------------------------------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ----------------------------------------------------------
+   4. Card Component
+   ---------------------------------------------------------- */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-lg);
+}
+
+/* ----------------------------------------------------------
+   5. Utility Classes
+   ---------------------------------------------------------- */
+.hidden {
+  display: none;
+}
+
+.error-msg {
+  display: none;
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+/* ----------------------------------------------------------
+   6. Banner
+   ---------------------------------------------------------- */
+.banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--color-error);
+  color: #fff;
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner--hidden {
+  display: none;
+}
+
+.banner__dismiss {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+}
+
+/* ----------------------------------------------------------
+   7. Theme Toggle Button
+   ---------------------------------------------------------- */
+#theme-toggle {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 999;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+}
+
+/* ----------------------------------------------------------
+   8. Greeting Section
+   ---------------------------------------------------------- */
+#clock {
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+#date-display {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-xs);
+}
+
+#greeting-text {
+  font-size: var(--font-size-lg);
+  margin-top: var(--space-sm);
+}
+
+/* ----------------------------------------------------------
+   9. Timer Section
+   ---------------------------------------------------------- */
+#timer-display {
+  font-size: var(--font-size-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+  margin: var(--space-md) 0;
+}
+
+.timer-controls {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.timer-settings {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.timer-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+/* ----------------------------------------------------------
+   10. Task List Section
+   ---------------------------------------------------------- */
+.sort-controls {
+  margin: var(--space-sm) 0;
+}
+
+#task-list {
+  list-style: none;
+  margin-top: var(--space-sm);
+}
+
+#task-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#task-list li:last-child {
+  border-bottom: none;
+}
+
+.task-text--done {
+  text-decoration: line-through;
+  color: var(--color-done-text);
+}
+
+/* ----------------------------------------------------------
+   11. Quick Links Section
+   ---------------------------------------------------------- */
+#links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* ----------------------------------------------------------
+   12. Form Elements
+   ---------------------------------------------------------- */
+input[type="text"],
+input[type="url"],
+input[type="number"],
+select {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+button {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-md);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
